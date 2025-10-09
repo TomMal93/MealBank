@@ -38,15 +38,15 @@ const recipes: RecipePreview[] = [
 ];
 ---
 <BaseLayout title="MealBank — przepisy" description="Przeglądaj kolekcję wizualnych inspiracji MealBank.">
-  <section class="mx-auto flex w-full max-w-6xl flex-col gap-10">
-    <header class="flex flex-col gap-4 text-center sm:text-left">
-      <p class="text-xs font-semibold uppercase tracking-[0.4em] text-muted/80">zainspiruj się</p>
-      <h1 class="font-display text-4xl font-semibold text-text sm:text-5xl">Nasza kolekcja smaków</h1>
-      <p class="max-w-3xl text-base text-muted sm:text-lg">
+  <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 sm:gap-10 lg:gap-14">
+    <header class="flex flex-col gap-3 text-left sm:gap-4">
+      <p class="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-muted/80 sm:text-xs">zainspiruj się</p>
+      <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl lg:text-5xl">Nasza kolekcja smaków</h1>
+      <p class="max-w-2xl text-sm text-muted sm:text-base lg:text-lg">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia orci nec nibh consectetur, nec luctus risus consequat. Przejrzyj propozycje i wybierz coś dla siebie.
       </p>
     </header>
-    <div class="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10">
       {recipes.map((recipe) => (
         <RecipeCard
           title={recipe.title}
