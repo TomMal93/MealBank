@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+import pumpkinImage from '../../assets/pumpkin-soup.webp';
+import saladImage from '../../assets/spring-salad.webp';
+import tacosImage from '../../assets/cauli-tacos.webp';
+
+type RecipePreview = {
+  title: string;
+  excerpt: string;
+  tags: string[];
+  totalTime: number;
+  image: typeof pumpkinImage;
+};
+
+const recipes: RecipePreview[] = [
+  {
+    title: 'Aksamitna fantazja dyniowa',
+    excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat, metus in dictum commodo, erat nulla.',
+    tags: ['jesień', 'comfort', 'rozgrzewające'],
+    totalTime: 45,
+    image: pumpkinImage,
+  },
+  {
+    title: 'Słoneczna sałatka o poranku',
+    excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a mattis urna. Cras gravida eu urna ut fermentum.',
+    tags: ['lekka', 'wege'],
+    totalTime: 15,
+    image: saladImage,
+  },
+  {
+    title: 'Tacos pełne wiosennej energii',
+    excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse luctus diam sed velit laoreet elementum.',
+    tags: ['street', 'pikantne', 'kolacja'],
+    totalTime: 35,
+    image: tacosImage,
+  },
+];
+---
+<BaseLayout title="MealBank — przepisy" description="Przeglądaj kolekcję wizualnych inspiracji MealBank.">
+  <section class="mx-auto flex w-full max-w-6xl flex-col gap-10">
+    <header class="flex flex-col gap-4 text-center sm:text-left">
+      <p class="text-xs font-semibold uppercase tracking-[0.4em] text-muted/80">zainspiruj się</p>
+      <h1 class="font-display text-4xl font-semibold text-text sm:text-5xl">Nasza kolekcja smaków</h1>
+      <p class="max-w-3xl text-base text-muted sm:text-lg">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia orci nec nibh consectetur, nec luctus risus consequat. Przejrzyj propozycje i wybierz coś dla siebie.
+      </p>
+    </header>
+    <div class="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+      {recipes.map((recipe) => (
+        <RecipeCard
+          title={recipe.title}
+          excerpt={recipe.excerpt}
+          tags={recipe.tags}
+          totalTime={recipe.totalTime}
+          image={recipe.image}
+          href="#"
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

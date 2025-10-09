@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.webp';
+
+interface Props {
+  featured?: CollectionEntry<'recipes'>;
+  secondaryHref?: string | false;
+}
+
+const { featured, secondaryHref = '#zaczynaj' } = Astro.props;
+---
+<section class="relative isolate overflow-hidden rounded-[var(--radius-xl)] bg-surface/90 px-6 pb-16 pt-14 shadow-glow backdrop-blur-lg sm:px-16">
+  <div class="absolute -top-32 right-10 hidden h-72 w-72 -rotate-12 rounded-full bg-accent/30 blur-3xl sm:block"></div>
+  <div class="relative z-10 mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+    <div class="flex flex-col gap-6">
+      <p class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted/80">
+        <span class="inline-block h-1 w-6 rounded-full bg-accent"></span>
+        twój cyfrowy skarbiec smaków
+      </p>
+      <h1 class="font-display text-4xl font-semibold leading-tight text-text sm:text-5xl">
+        Przepisy, które zawsze trafiają w punkt.
+      </h1>
+      <p class="max-w-xl text-lg text-muted sm:text-xl">
+        MealBank to przestrzeń, w której przechowasz ulubione potrawy, odkryjesz nowe inspiracje i przygotujesz menu na każdy dzień — bez chaosu i zgadywania.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="/recipes"
+          class="rounded-full bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-lg shadow-accent/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60"
+        >
+          Zobacz przepisy
+        </a>
+        {secondaryHref && (
+          <a
+            href={secondaryHref}
+            class="rounded-full border border-text/20 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-text transition hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60"
+          >
+            Poznaj MealBank
+          </a>
+        )}
+        {featured && (
+          <p class="flex items-center gap-2 text-sm text-muted/90">
+            <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
+            Na dziś polecamy: <span class="font-medium text-text">{featured.data.title}</span>
+          </p>
+        )}
+      </div>
+    </div>
+    <div class="relative flex items-center justify-center lg:justify-end">
+      <div class="absolute inset-0 rounded-[var(--radius-xl)] bg-gradient-to-br from-accent/30 via-transparent to-accent/10 blur-3xl"></div>
+      <Image
+        src={heroImage}
+        alt="Stół pełen świeżych składników: zioła, oliwa i sezonowe warzywa"
+        class="relative aspect-square w-full max-w-sm overflow-hidden rounded-[calc(var(--radius-xl)-8px)] border border-white/10 object-cover shadow-2xl"
+        sizes="(min-width: 1024px) 360px, 60vw"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

@@ -159,6 +159,20 @@ declare module 'astro:content' {
   collection: "recipes";
   data: InferEntrySchema<"recipes">
 } & { render(): Render[".mdx"] };
+"pikantne-tacos-z-kalafiora.mdx": {
+	id: "pikantne-tacos-z-kalafiora.mdx";
+  slug: "pikantne-tacos-z-kalafiora";
+  body: string;
+  collection: "recipes";
+  data: InferEntrySchema<"recipes">
+} & { render(): Render[".mdx"] };
+"przejrzysta-wiosenna-salatka.mdx": {
+	id: "przejrzysta-wiosenna-salatka.mdx";
+  slug: "przejrzysta-wiosenna-salatka";
+  body: string;
+  collection: "recipes";
+  data: InferEntrySchema<"recipes">
+} & { render(): Render[".mdx"] };
 };
 
 	};

@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  excerpt?: string;
+  tags?: string[];
+  totalTime?: number;
+  image: Parameters<typeof Image>[0]['src'];
+  href?: string;
+}
+
+const {
+  title,
+  excerpt,
+  tags = [],
+  totalTime,
+  image,
+  href = '#',
+} = Astro.props;
+---
+<article class="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface/85 shadow-xl backdrop-blur transition hover:-translate-y-1 hover:shadow-2xl">
+  <div class="relative">
+    <Image
+      src={image}
+      alt={title}
+      class="h-56 w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+      loading="lazy"
+      sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
+    />
+    {totalTime !== undefined && (
+      <span class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-surface/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-text shadow-sm shadow-black/10">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+        </svg>
+        {totalTime} min
+      </span>
+    )}
+  </div>
+  <div class="flex flex-1 flex-col gap-4 px-6 pb-6 pt-6">
+    <div class="flex flex-col gap-2">
+      <h3 class="font-display text-xl font-semibold text-text">
+        <a href={href} class="absolute inset-0" aria-label={`Zobacz przepis ${title}`} />
+        <span>{title}</span>
+      </h3>
+      {excerpt && <p class="text-sm text-muted/90">{excerpt}</p>}
+    </div>
+    {tags.length > 0 && (
+      <ul class="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted/70">
+        {tags.map((tag) => (
+          <li class="rounded-full border border-accent/40 px-3 py-1 text-accent/80" key={tag}>
+            #{tag}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</article>
