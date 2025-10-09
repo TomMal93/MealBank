@@ -1,0 +1,55 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = 'MealBank — przepisy na wyciągnięcie ręki', description = 'Odkrywaj ulubione przepisy i zapisuj je w swoim cyfrowym banku smaków.' } = Astro.props;
+---
+<html lang="pl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Work+Sans:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        const storageKey = 'mb-theme';
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+        const persisted = localStorage.getItem(storageKey);
+        const resolved = persisted ?? (prefersDark.matches ? 'dark' : 'light');
+        root.dataset.theme = resolved;
+        root.style.colorScheme = resolved;
+        prefersDark.addEventListener('change', (event) => {
+          if (!localStorage.getItem(storageKey)) {
+            const nextTheme = event.matches ? 'dark' : 'light';
+            root.dataset.theme = nextTheme;
+            root.style.colorScheme = nextTheme;
+          }
+        });
+      } catch (error) {
+        console.warn('Nie udało się zainicjować motywu', error);
+      }
+    </script>
+  </head>
+  <body class="relative min-h-screen">
+    <div class="pointer-events-none blur-spotlight"></div>
+    <header class="pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-8">
+      <a class="font-display text-xl font-semibold tracking-tight text-text" href="/">MealBank</a>
+      <ThemeToggle client:idle />
+    </header>
+    <main class="pointer-events-auto mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-16">
+      <slot />
+    </main>
+  </body>
+</html>

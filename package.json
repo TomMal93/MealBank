@@ -1,0 +1,25 @@
+{
+  "name": "mealbank",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.0.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "astro": "^4.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.11",
+    "autoprefixer": "^10.4.18",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "typescript": "~5.4.0"
+  }
+}
