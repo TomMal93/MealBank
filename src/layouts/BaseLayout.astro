@@ -44,11 +44,11 @@ const { title = 'MealBank — przepisy na wyciągnięcie ręki', description = '
   </head>
   <body class="relative min-h-screen">
     <div class="pointer-events-none blur-spotlight"></div>
-    <header class="pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-8">
+    <header class="pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-8">
       <a class="font-display text-xl font-semibold tracking-tight text-text" href="/">MealBank</a>
       <ThemeToggle client:idle />
     </header>
-    <main class="pointer-events-auto mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-16">
+    <main class="pointer-events-auto mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-12 sm:px-6 sm:pb-16 lg:px-10">
       <slot />
     </main>
   </body>
