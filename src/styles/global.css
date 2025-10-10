@@ -91,3 +91,52 @@ main {
   box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--tag-color) 70%, transparent);
   color: color-mix(in srgb, var(--tag-color) 92%, white 8%);
 }
+
+@layer utilities {
+  @keyframes hero-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -18px, 0) scale(1.06);
+    }
+  }
+
+  .animate-hero-float {
+    animation: hero-float 16s ease-in-out infinite;
+  }
+
+  @keyframes hero-glow {
+    0%,
+    100% {
+      opacity: 0.45;
+      filter: saturate(110%);
+    }
+    50% {
+      opacity: 0.9;
+      filter: saturate(130%);
+    }
+  }
+
+  .animate-hero-glow {
+    animation: hero-glow 18s ease-in-out infinite;
+  }
+
+  @keyframes hero-orbit {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.05);
+    }
+    100% {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+
+  .animate-hero-orbit {
+    animation: hero-orbit 28s linear infinite;
+    transform-origin: 50% 50%;
+  }
+}
