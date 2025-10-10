@@ -23,11 +23,11 @@ const cardCopy = messages.recipeCard;
 const timeCopy = messages.common.time;
 ---
 <article class="group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-surface/85 shadow-xl backdrop-blur transition hover:-translate-y-1 hover:shadow-2xl">
-  <div class="relative">
+  <div class="relative aspect-[4/3] w-full overflow-hidden">
     <Image
       src={image}
       alt={title}
-      class="h-48 w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-56 lg:h-60"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
       loading="lazy"
       sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
     />
@@ -50,10 +50,10 @@ const timeCopy = messages.common.time;
       {excerpt && <p class="text-sm text-muted/90">{excerpt}</p>}
     </div>
     {tags.length > 0 && (
-      <ul class="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted/70">
+      <ul class="flex flex-wrap gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.15em] text-muted/80 sm:text-xs sm:tracking-[0.1em]">
         {tags.map((tag) => (
-          <li class="rounded-full border border-accent/40 px-3 py-1 text-accent/80" key={tag}>
-            #{tag}
+          <li class="rounded-full bg-accent/10 px-3 py-1 text-accent/90" key={tag}>
+            {tag}
           </li>
         ))}
       </ul>

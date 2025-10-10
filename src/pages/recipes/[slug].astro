@@ -41,8 +41,8 @@ const description = recipe.data.description;
         <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl">{recipe.data.title}</h1>
         <p class="text-base text-muted sm:text-lg">{recipe.data.description}</p>
       </div>
-      <div class="flex flex-col gap-3">
-        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.35em] text-muted/70">
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-muted/80 sm:gap-3 sm:text-xs sm:tracking-[0.2em]">
           {totalTime > 0 && (
             <span class="inline-flex items-center gap-2 rounded-full border border-text/15 bg-surface/80 px-4 py-2 text-text">
               <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
@@ -53,13 +53,13 @@ const description = recipe.data.description;
             </span>
           )}
           {recipe.data.tags.map((tag) => (
-            <span class="rounded-full border border-accent/40 px-4 py-2 text-accent/80">
-              #{tag}
+            <span class="rounded-full bg-accent/10 px-4 py-2 text-accent/90">
+              {tag}
             </span>
           ))}
         </div>
         {(prep > 0 || cook > 0) && (
-          <dl class="flex flex-wrap gap-4 text-[0.7rem] uppercase tracking-[0.3em] text-muted/60">
+          <dl class="flex flex-wrap gap-4 text-[0.7rem] uppercase tracking-[0.2em] text-muted/80 sm:text-[0.75rem] sm:tracking-[0.15em]">
             {prep > 0 && (
               <div class="flex flex-col gap-1">
                 <dt class="font-semibold text-muted/70">{timeCopy.prep}</dt>
