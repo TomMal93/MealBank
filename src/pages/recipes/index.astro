@@ -4,6 +4,7 @@ import RecipeCard from '../../components/RecipeCard.astro';
 import pumpkinImage from '../../assets/pumpkin-soup.webp';
 import saladImage from '../../assets/spring-salad.webp';
 import tacosImage from '../../assets/cauli-tacos.webp';
+import { messages } from '../../i18n';
 
 type RecipePreview = {
   title: string;
@@ -14,40 +15,28 @@ type RecipePreview = {
   href: string;
 };
 
-const recipes: RecipePreview[] = [
-  {
-    title: 'Aksamitna fantazja dyniowa',
-    excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat, metus in dictum commodo, erat nulla.',
-    tags: ['jesień', 'comfort', 'rozgrzewające'],
-    totalTime: 45,
-    image: pumpkinImage,
-    href: '/recipes/kremowy-krem-z-dyni',
-  },
-  {
-    title: 'Słoneczna sałatka o poranku',
-    excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a mattis urna. Cras gravida eu urna ut fermentum.',
-    tags: ['lekka', 'wege'],
-    totalTime: 15,
-    image: saladImage,
-    href: '/recipes/przejrzysta-wiosenna-salatka',
-  },
-  {
-    title: 'Tacos pełne wiosennej energii',
-    excerpt: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse luctus diam sed velit laoreet elementum.',
-    tags: ['street', 'pikantne', 'kolacja'],
-    totalTime: 35,
-    image: tacosImage,
-    href: '/recipes/pikantne-tacos-z-kalafiora',
-  },
-];
+const recipesListCopy = messages.recipesList;
+const cardCopies = recipesListCopy.cards;
+const imageSources = [pumpkinImage, saladImage, tacosImage] as const;
+
+const recipes: RecipePreview[] = cardCopies.map((card, index) => ({
+  title: card.title,
+  excerpt: card.excerpt,
+  tags: [...card.tags],
+  totalTime: card.totalTime,
+  image: imageSources[index] ?? pumpkinImage,
+  href: card.href,
+}));
 ---
-<BaseLayout title="MealBank — przepisy" description="Przeglądaj kolekcję wizualnych inspiracji MealBank.">
+<BaseLayout title={recipesListCopy.seo.title} description={recipesListCopy.seo.description}>
   <section class="mx-auto flex w-full max-w-6xl flex-col gap-8 sm:gap-10 lg:gap-14">
     <header class="flex flex-col gap-3 text-left sm:gap-4">
-      <p class="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-muted/80 sm:text-xs">zainspiruj się</p>
-      <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl lg:text-5xl">Nasza kolekcja smaków</h1>
+      <p class="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-muted/80 sm:text-xs">
+        {recipesListCopy.header.eyebrow}
+      </p>
+      <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl lg:text-5xl">{recipesListCopy.header.title}</h1>
       <p class="max-w-2xl text-sm text-muted sm:text-base lg:text-lg">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed lacinia orci nec nibh consectetur, nec luctus risus consequat. Przejrzyj propozycje i wybierz coś dla siebie.
+        {recipesListCopy.header.description}
       </p>
     </header>
     <div class="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10">

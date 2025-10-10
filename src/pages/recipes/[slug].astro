@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import fallbackHero from '../../assets/hero.webp';
+import { messages } from '../../i18n';
 
 export async function getStaticPaths() {
   const recipes = await getCollection('recipes');
@@ -19,8 +20,11 @@ const prep = recipe.data.time?.prep ?? 0;
 const cook = recipe.data.time?.cook ?? 0;
 const totalTime = prep + cook;
 const mainImage = (recipe.data.heroImage?.src ?? fallbackHero) as ImageMetadata;
-const mainImageAlt = recipe.data.heroImage?.alt ?? `Ilustracja przepisu ${recipe.data.title}`;
-const title = `${recipe.data.title} — MealBank`;
+const copy = messages.recipeDetail;
+const timeCopy = messages.common.time;
+const brandName = messages.common.brandName;
+const mainImageAlt = recipe.data.heroImage?.alt ?? copy.heroAlt(recipe.data.title);
+const title = `${recipe.data.title} — ${brandName}`;
 const description = recipe.data.description;
 ---
 <BaseLayout title={title} description={description}>
@@ -31,7 +35,7 @@ const description = recipe.data.description;
         class="inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-muted/70 transition hover:text-accent"
       >
         <span aria-hidden="true">←</span>
-        Wróć do listy
+        {copy.backToList}
       </a>
       <div class="flex flex-col gap-4">
         <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl">{recipe.data.title}</h1>
@@ -45,7 +49,7 @@ const description = recipe.data.description;
                 <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
                 <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
               </svg>
-              {totalTime} min
+              {totalTime} {timeCopy.unitMinutes}
             </span>
           )}
           {recipe.data.tags.map((tag) => (
@@ -58,14 +62,18 @@ const description = recipe.data.description;
           <dl class="flex flex-wrap gap-4 text-[0.7rem] uppercase tracking-[0.3em] text-muted/60">
             {prep > 0 && (
               <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted/70">Przygotowanie</dt>
-                <dd class="text-text">{prep} min</dd>
+                <dt class="font-semibold text-muted/70">{timeCopy.prep}</dt>
+                <dd class="text-text">
+                  {prep} {timeCopy.unitMinutes}
+                </dd>
               </div>
             )}
             {cook > 0 && (
               <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted/70">Gotowanie</dt>
-                <dd class="text-text">{cook} min</dd>
+                <dt class="font-semibold text-muted/70">{timeCopy.cook}</dt>
+                <dd class="text-text">
+                  {cook} {timeCopy.unitMinutes}
+                </dd>
               </div>
             )}
           </dl>

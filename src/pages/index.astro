@@ -2,41 +2,48 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import { getCollection } from 'astro:content';
+import { messages } from '../i18n';
 
 const recipes = await getCollection('recipes');
 const featured = recipes.at(0);
+const homeCopy = messages.home;
+const timeCopy = messages.common.time;
 ---
 <BaseLayout>
   <Hero featured={featured} />
 
   <section id="zaczynaj" class="mt-20 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
     <div class="flex flex-col gap-6">
-      <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">Buduj swoją kolekcję smaku</h2>
+      <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">{homeCopy.intro.heading}</h2>
       <p class="text-base text-muted">
-        Dzięki kolekcjom opartym na MDX łatwo połączysz listy składników, wskazówki oraz swoje notatki w spójną historię każdej potrawy. Zacznij od ulubionych przepisów i rozwijaj je z czasem.
+        {homeCopy.intro.paragraphOne}
       </p>
       <p class="text-base text-muted">
-        Każdy tekst możesz wzbogacić o zdjęcia, listy kroków i ciekawostki — a MealBank zadba o to, żeby wyglądały doskonale w jasnym i ciemnym motywie.
+        {homeCopy.intro.paragraphTwo}
       </p>
     </div>
     {featured && (
       <article class="relative overflow-hidden rounded-3xl border border-white/10 bg-surface/80 p-6 shadow-xl backdrop-blur">
         <div class="absolute right-0 top-0 h-32 w-32 translate-x-12 -translate-y-12 rounded-full bg-accent/20 blur-3xl"></div>
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-muted/70">ulubiony przepis</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-muted/70">{homeCopy.featured.label}</p>
         <h3 class="mt-2 font-display text-xl font-semibold text-text">{featured.data.title}</h3>
         <p class="mt-3 text-sm text-muted">{featured.data.description}</p>
         {featured.data.time && (
           <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-wide text-muted/80">
             {featured.data.time.prep && (
               <div>
-                <dt>Przygotowanie</dt>
-                <dd class="font-semibold text-text">{featured.data.time.prep} min</dd>
+                <dt>{timeCopy.prep}</dt>
+                <dd class="font-semibold text-text">
+                  {featured.data.time.prep} {timeCopy.unitMinutes}
+                </dd>
               </div>
             )}
             {featured.data.time.cook && (
               <div>
-                <dt>Gotowanie</dt>
-                <dd class="font-semibold text-text">{featured.data.time.cook} min</dd>
+                <dt>{timeCopy.cook}</dt>
+                <dd class="font-semibold text-text">
+                  {featured.data.time.cook} {timeCopy.unitMinutes}
+                </dd>
               </div>
             )}
           </dl>

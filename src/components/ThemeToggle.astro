@@ -1,8 +1,18 @@
+---
+interface Props {
+  ariaLabel: string;
+  label: string;
+  noButtonWarning: string;
+  storageWarning: string;
+}
+
+const { ariaLabel, label, noButtonWarning, storageWarning } = Astro.props as Props;
+---
 <button
   type="button"
   class="inline-flex items-center gap-2 rounded-full border border-text/20 bg-surface/70 px-4 py-2 text-sm font-medium text-text shadow-sm backdrop-blur transition hover:border-accent/60 hover:text-accent focus:outline-none focus-visible:ring focus-visible:ring-accent/60"
   aria-pressed="false"
-  aria-label="Przełącz motyw"
+  aria-label={ariaLabel}
   data-theme-toggle
   data-theme="light"
 >
@@ -21,15 +31,18 @@
       d="M12 4.75V3m0 18v-1.75M7.1 7.1 5.87 5.87m12.25 12.25L18.13 18.13M4.75 12H3m18 0h-1.75M7.1 16.9l-1.23 1.23m12.25-12.25 1.23-1.23M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"
     />
   </svg>
-  <span class="text-xs font-semibold uppercase tracking-wide">Motyw</span>
+  <span class="text-xs font-semibold uppercase tracking-wide">{label}</span>
 </button>
 
-<script>
+<script
+  is:inline
+  define:vars={{ noButtonWarning, storageWarning }}
+>
   const storageKey = 'mb-theme';
   const button = document.querySelector('[data-theme-toggle]');
 
   if (!button) {
-    console.warn('Theme toggle could not find its button element.');
+    console.warn(noButtonWarning);
   } else {
     try {
       const root = document.documentElement;
@@ -58,7 +71,7 @@
         }
       });
     } catch (error) {
-      console.warn('Theme toggle could not access persistent storage.', error);
+      console.warn(storageWarning, error);
     }
   }
 </script>

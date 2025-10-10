@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import heroImage from '../assets/hero.webp';
+import { messages } from '../i18n';
 
 interface Props {
   featured?: CollectionEntry<'recipes'>;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const { featured, secondaryHref = '#zaczynaj' } = Astro.props;
+const heroCopy = messages.hero;
 ---
 <section class="relative isolate overflow-hidden rounded-[calc(var(--radius-xl)-4px)] border border-white/10 bg-surface/90 px-5 pb-12 pt-12 shadow-glow backdrop-blur-lg sm:px-14 sm:pb-16 sm:pt-14">
   <div class="absolute -top-32 right-10 hidden h-72 w-72 -rotate-12 rounded-full bg-accent/30 blur-3xl sm:block"></div>
@@ -16,33 +18,34 @@ const { featured, secondaryHref = '#zaczynaj' } = Astro.props;
     <div class="flex flex-col gap-5 sm:gap-6">
       <p class="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-muted/80 backdrop-blur sm:text-xs">
         <span class="inline-block h-1 w-6 rounded-full bg-accent"></span>
-        twój cyfrowy skarbiec smaków
+        {heroCopy.eyebrow}
       </p>
       <h1 class="font-display text-3xl font-semibold leading-tight text-text sm:text-5xl">
-        Przepisy, które zawsze trafiają w punkt.
+        {heroCopy.headline}
       </h1>
       <p class="max-w-xl text-base text-muted sm:text-xl">
-        MealBank to przestrzeń, w której przechowasz ulubione potrawy, odkryjesz nowe inspiracje i przygotujesz menu na każdy dzień — bez chaosu i zgadywania.
+        {heroCopy.description}
       </p>
       <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
         <a
           href="/recipes"
           class="w-full rounded-full bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white shadow-lg shadow-accent/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60 sm:w-auto"
         >
-          Zobacz przepisy
+          {heroCopy.primaryCta}
         </a>
         {secondaryHref && (
           <a
             href={secondaryHref}
             class="w-full rounded-full border border-text/15 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-text transition hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60 sm:w-auto"
           >
-            Poznaj MealBank
+            {heroCopy.secondaryCta}
           </a>
         )}
         {featured && (
           <p class="flex items-center gap-2 text-sm text-muted/90">
             <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
-            Na dziś polecamy: <span class="font-medium text-text">{featured.data.title}</span>
+            {heroCopy.featuredPrefix}{' '}
+            <span class="font-medium text-text">{featured.data.title}</span>
           </p>
         )}
       </div>
@@ -51,7 +54,7 @@ const { featured, secondaryHref = '#zaczynaj' } = Astro.props;
       <div class="absolute inset-0 rounded-[var(--radius-xl)] bg-gradient-to-br from-accent/35 via-transparent to-accent/15 blur-3xl"></div>
       <Image
         src={heroImage}
-        alt="Stół pełen świeżych składników: zioła, oliwa i sezonowe warzywa"
+        alt={heroCopy.imageAlt}
         class="relative aspect-square w-full max-w-xs overflow-hidden rounded-[calc(var(--radius-xl)-8px)] border border-white/10 object-cover shadow-2xl sm:max-w-sm lg:max-w-md"
         sizes="(min-width: 1024px) 420px, (min-width: 640px) 60vw, 70vw"
         loading="lazy"

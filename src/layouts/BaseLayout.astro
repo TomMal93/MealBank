@@ -1,13 +1,18 @@
 ---
 import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/global.css';
+import { messages } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = 'MealBank — przepisy na wyciągnięcie ręki', description = 'Odkrywaj ulubione przepisy i zapisuj je w swoim cyfrowym banku smaków.' } = Astro.props;
+const baseCopy = messages.layout.base;
+const brandName = messages.common.brandName;
+const toggleCopy = messages.themeToggle;
+const { title = baseCopy.defaultTitle, description = baseCopy.defaultDescription } = Astro.props as Props;
+const initThemeErrorMessage = baseCopy.initThemeError;
 ---
 <html lang="pl" data-theme="light">
   <head>
@@ -38,15 +43,21 @@ const { title = 'MealBank — przepisy na wyciągnięcie ręki', description = '
           }
         });
       } catch (error) {
-        console.warn('Nie udało się zainicjować motywu', error);
+        const errorMessage = ${JSON.stringify(initThemeErrorMessage)};
+        console.warn(errorMessage, error);
       }
     </script>
   </head>
   <body class="relative min-h-screen">
     <div class="pointer-events-none blur-spotlight"></div>
     <header class="pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-8">
-      <a class="font-display text-xl font-semibold tracking-tight text-text" href="/">MealBank</a>
-      <ThemeToggle client:idle />
+      <a class="font-display text-xl font-semibold tracking-tight text-text" href="/">{brandName}</a>
+      <ThemeToggle
+        ariaLabel={toggleCopy.ariaLabel}
+        label={toggleCopy.label}
+        noButtonWarning={toggleCopy.noButtonWarning}
+        storageWarning={toggleCopy.storageWarning}
+      />
     </header>
     <main class="pointer-events-auto mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-12 sm:px-6 sm:pb-16 lg:px-10">
       <slot />
