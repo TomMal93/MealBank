@@ -60,3 +60,34 @@ main {
     scroll-behavior: auto !important;
   }
 }
+
+.tag-pill {
+  --tag-color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tag-color) 48%, transparent);
+  background: linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--tag-color) 20%, transparent) 0%,
+      color-mix(in srgb, var(--tag-color) 8%, transparent) 100%
+    ),
+    rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(6px);
+  padding: 0.45rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--tag-color) 85%, var(--color-text) 15%);
+  box-shadow: 0 16px 36px -22px color-mix(in srgb, var(--tag-color) 65%, transparent);
+  transition: transform 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+
+.tag-pill:hover,
+.tag-pill:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--tag-color) 70%, transparent);
+  color: color-mix(in srgb, var(--tag-color) 92%, white 8%);
+}

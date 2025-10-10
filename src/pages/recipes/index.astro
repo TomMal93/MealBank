@@ -10,7 +10,6 @@ type RecipePreview = {
   title: string;
   excerpt: string;
   tags: string[];
-  totalTime: number;
   image: typeof pumpkinImage;
   href: string;
 };
@@ -23,7 +22,6 @@ const recipes: RecipePreview[] = cardCopies.map((card, index) => ({
   title: card.title,
   excerpt: card.excerpt,
   tags: [...card.tags],
-  totalTime: card.totalTime,
   image: imageSources[index] ?? pumpkinImage,
   href: card.href,
 }));
@@ -45,7 +43,6 @@ const recipes: RecipePreview[] = cardCopies.map((card, index) => ({
           title={recipe.title}
           excerpt={recipe.excerpt}
           tags={recipe.tags}
-          totalTime={recipe.totalTime}
           image={recipe.image}
           href={recipe.href}
         />

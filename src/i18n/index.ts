@@ -1,11 +1,6 @@
 export const messages = {
   common: {
     brandName: 'MealBank',
-    time: {
-      unitMinutes: 'min',
-      prep: 'Przygotowanie',
-      cook: 'Gotowanie',
-    },
   },
   layout: {
     base: {
@@ -65,27 +60,32 @@ export const messages = {
         title: 'Aksamitna fantazja dyniowa',
         excerpt:
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat, metus in dictum commodo, erat nulla.',
-        tags: ['jesień', 'comfort', 'rozgrzewające'],
-        totalTime: 45,
+        tags: ['seasonal', 'comfort', 'hands-off', 'slow'],
         href: '/recipes/kremowy-krem-z-dyni',
       },
       {
         title: 'Słoneczna sałatka o poranku',
         excerpt:
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus a mattis urna. Cras gravida eu urna ut fermentum.',
-        tags: ['lekka', 'wege'],
-        totalTime: 15,
+        tags: ['quick', 'vegan', 'light'],
         href: '/recipes/przejrzysta-wiosenna-salatka',
       },
       {
         title: 'Tacos pełne wiosennej energii',
         excerpt:
           'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse luctus diam sed velit laoreet elementum.',
-        tags: ['street', 'pikantne', 'kolacja'],
-        totalTime: 35,
+        tags: ['street-food', 'vegan', 'spicy', 'dinner', 'hands-off'],
         href: '/recipes/pikantne-tacos-z-kalafiora',
       },
     ],
+  },
+  recipesByTag: {
+    title: (tag: string) => `MealBank — ${tag}`,
+    description: (tag: string) => `Przepisy oznaczone tagiem ${tag}.`,
+    heading: (tag: string) => `${tag} • inspiracje`,
+    defaultDescription: (tag: string) => `Zebraliśmy wszystkie przepisy oznaczone jako ${tag}, abyś szybko znalazł coś w tym klimacie.`,
+    backToList: 'Wróć do listy przepisów',
+    empty: (tag: string) => `Jeszcze nie mamy przepisów z tagiem ${tag} — daj nam chwilkę!`,
   },
 } as const;
 

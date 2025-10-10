@@ -13,6 +13,7 @@ const brandName = messages.common.brandName;
 const toggleCopy = messages.themeToggle;
 const { title = baseCopy.defaultTitle, description = baseCopy.defaultDescription } = Astro.props as Props;
 const initThemeErrorMessage = baseCopy.initThemeError;
+const initThemeErrorLiteral = JSON.stringify(initThemeErrorMessage);
 ---
 <html lang="pl" data-theme="light">
   <head>
@@ -43,7 +44,7 @@ const initThemeErrorMessage = baseCopy.initThemeError;
           }
         });
       } catch (error) {
-        const errorMessage = ${JSON.stringify(initThemeErrorMessage)};
+        const errorMessage = {initThemeErrorLiteral};
         console.warn(errorMessage, error);
       }
     </script>

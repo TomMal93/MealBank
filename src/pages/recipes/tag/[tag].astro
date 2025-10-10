@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RecipeCard from '../../../components/RecipeCard.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import { messages } from '../../../i18n';
+import { recipeTags, type RecipeTagId } from '../../../i18n/recipes';
+import heroFallback from '../../../assets/hero.webp';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes');
+  const tags = new Set<string>();
+  for (const entry of recipes) {
+    for (const tag of entry.data.tags) {
+      tags.add(tag);
+    }
+  }
+  return Array.from(tags).map((tag) => ({ params: { tag } }));
+}
+
+const { tag } = Astro.params;
+const allRecipes = await getCollection('recipes');
+const filtered = allRecipes.filter((recipe) => recipe.data.tags.includes(tag));
+const ensureImage = (recipe: CollectionEntry<'recipes'>): ImageMetadata =>
+  (recipe.data.heroImage?.src ?? heroFallback) as ImageMetadata;
+const tagId = tag as RecipeTagId;
+const tagMeta = recipeTags[tagId];
+const tagLabel = tagMeta?.label ?? tag;
+const tagDescription = tagMeta?.description ?? messages.recipesByTag.defaultDescription(tagLabel);
+const accentColor = tagMeta?.color ?? 'var(--color-accent)';
+const pageCopy = messages.recipesByTag;
+const toTagStyle = (color: string) => ({ '--tag-color': color } as Record<string, string>);
+const title = pageCopy.title(tagLabel);
+const description = pageCopy.description(tagLabel);
+---
+<BaseLayout title={title} description={description}>
+  <section class="mx-auto flex w-full max-w-6xl flex-col gap-10 pb-16">
+    <header class="flex flex-col gap-4">
+      <a
+        href="/recipes"
+        class="inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-muted/70 transition hover:text-accent"
+      >
+        <span aria-hidden="true">←</span>
+        {pageCopy.backToList}
+      </a>
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="tag-pill text-xs sm:text-sm" style={toTagStyle(accentColor)}>
+            #{tagLabel}
+          </span>
+          <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl">
+            {pageCopy.heading(tagLabel)}
+          </h1>
+        </div>
+        <p class="max-w-3xl text-sm text-muted sm:text-base">{tagDescription}</p>
+      </div>
+    </header>
+
+    {filtered.length > 0 ? (
+      <div class="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10">
+        {filtered.map((recipe) => (
+          <RecipeCard
+            title={recipe.data.title}
+            excerpt={recipe.data.description}
+            tags={recipe.data.tags}
+            image={ensureImage(recipe)}
+            href={`/recipes/${recipe.slug}`}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="rounded-3xl border border-white/10 bg-surface/70 p-8 text-sm text-muted">
+        {pageCopy.empty(tagLabel)}
+      </p>
+    )}
+  </section>
+</BaseLayout>

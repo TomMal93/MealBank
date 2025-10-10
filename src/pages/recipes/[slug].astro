@@ -5,6 +5,7 @@ import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import fallbackHero from '../../assets/hero.webp';
 import { messages } from '../../i18n';
+import { recipeTags, type RecipeTagId } from '../../i18n/recipes';
 
 export async function getStaticPaths() {
   const recipes = await getCollection('recipes');
@@ -16,16 +17,39 @@ export async function getStaticPaths() {
 
 const { recipe } = Astro.props as { recipe: CollectionEntry<'recipes'> };
 const { Content } = await recipe.render();
-const prep = recipe.data.time?.prep ?? 0;
-const cook = recipe.data.time?.cook ?? 0;
-const totalTime = prep + cook;
 const mainImage = (recipe.data.heroImage?.src ?? fallbackHero) as ImageMetadata;
 const copy = messages.recipeDetail;
-const timeCopy = messages.common.time;
 const brandName = messages.common.brandName;
 const mainImageAlt = recipe.data.heroImage?.alt ?? copy.heroAlt(recipe.data.title);
 const title = `${recipe.data.title} — ${brandName}`;
 const description = recipe.data.description;
+const normalizeForSlug = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+const resolvedTags = recipe.data.tags.map((tag) => {
+  const possible = tag as RecipeTagId;
+  const meta = recipeTags[possible];
+  const color = meta?.color ?? 'var(--color-accent)';
+  const slug = meta ? possible : normalizeForSlug(tag);
+  return {
+    id: tag,
+    label: meta?.label ?? tag,
+    recipeTagId: meta ? possible : undefined,
+    color,
+    slug,
+  };
+});
+const tagChipClasses =
+  'tag-pill focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60';
+const toTagStyle = (color: string) =>
+  ({
+    '--tag-color': color,
+  }) as Record<string, string>;
 ---
 <BaseLayout title={title} description={description}>
   <article class="mx-auto flex w-full max-w-4xl flex-col gap-10 pb-20">
@@ -41,43 +65,17 @@ const description = recipe.data.description;
         <h1 class="font-display text-3xl font-semibold text-text sm:text-4xl">{recipe.data.title}</h1>
         <p class="text-base text-muted sm:text-lg">{recipe.data.description}</p>
       </div>
-      <div class="flex flex-col gap-4">
-        <div class="flex flex-wrap items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-muted/80 sm:gap-3 sm:text-xs sm:tracking-[0.2em]">
-          {totalTime > 0 && (
-            <span class="inline-flex items-center gap-2 rounded-full border border-text/15 bg-surface/80 px-4 py-2 text-text">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
-                <path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
-              </svg>
-              {totalTime} {timeCopy.unitMinutes}
-            </span>
-          )}
-          {recipe.data.tags.map((tag) => (
-            <span class="rounded-full bg-accent/10 px-4 py-2 text-accent/90">
-              {tag}
-            </span>
-          ))}
-        </div>
-        {(prep > 0 || cook > 0) && (
-          <dl class="flex flex-wrap gap-4 text-[0.7rem] uppercase tracking-[0.2em] text-muted/80 sm:text-[0.75rem] sm:tracking-[0.15em]">
-            {prep > 0 && (
-              <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted/70">{timeCopy.prep}</dt>
-                <dd class="text-text">
-                  {prep} {timeCopy.unitMinutes}
-                </dd>
-              </div>
-            )}
-            {cook > 0 && (
-              <div class="flex flex-col gap-1">
-                <dt class="font-semibold text-muted/70">{timeCopy.cook}</dt>
-                <dd class="text-text">
-                  {cook} {timeCopy.unitMinutes}
-                </dd>
-              </div>
-            )}
-          </dl>
-        )}
+      <div class="flex flex-wrap items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted/80 sm:gap-3 sm:text-xs sm:tracking-[0.15em]">
+        {resolvedTags.map((tag) => (
+          <a
+            class={tagChipClasses}
+            href={`/recipes/tag/${tag.slug}`}
+            style={toTagStyle(tag.color)}
+            aria-label={`Zobacz wszystkie przepisy z tagiem ${tag.label}`}
+          >
+            #{tag.label}
+          </a>
+        ))}
       </div>
     </header>
 
