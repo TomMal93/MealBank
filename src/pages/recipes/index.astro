@@ -11,6 +11,7 @@ type RecipePreview = {
   tags: string[];
   totalTime: number;
   image: typeof pumpkinImage;
+  href: string;
 };
 
 const recipes: RecipePreview[] = [
@@ -20,6 +21,7 @@ const recipes: RecipePreview[] = [
     tags: ['jesień', 'comfort', 'rozgrzewające'],
     totalTime: 45,
     image: pumpkinImage,
+    href: '/recipes/kremowy-krem-z-dyni',
   },
   {
     title: 'Słoneczna sałatka o poranku',
@@ -27,6 +29,7 @@ const recipes: RecipePreview[] = [
     tags: ['lekka', 'wege'],
     totalTime: 15,
     image: saladImage,
+    href: '/recipes/przejrzysta-wiosenna-salatka',
   },
   {
     title: 'Tacos pełne wiosennej energii',
@@ -34,6 +37,7 @@ const recipes: RecipePreview[] = [
     tags: ['street', 'pikantne', 'kolacja'],
     totalTime: 35,
     image: tacosImage,
+    href: '/recipes/pikantne-tacos-z-kalafiora',
   },
 ];
 ---
@@ -54,7 +58,7 @@ const recipes: RecipePreview[] = [
           tags={recipe.tags}
           totalTime={recipe.totalTime}
           image={recipe.image}
-          href="#"
+          href={recipe.href}
         />
       ))}
     </div>
