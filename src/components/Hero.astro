@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import heroImage from '../assets/hero.webp';
@@ -17,6 +18,8 @@ const heroStats = [
   { value: '24/7', label: 'dostęp do Twojej kolekcji' },
   { value: '3x', label: 'szybsze planowanie posiłków' },
 ];
+const featuredImage = (featured?.data.heroImage?.src ?? heroImage) as ImageMetadata;
+const featuredImageAlt = featured?.data.heroImage?.alt ?? heroCopy.imageAlt;
 const normalizeForSlug = (value: string) =>
   value
     .toLowerCase()
@@ -152,34 +155,43 @@ const toTagStyle = (color: string) => ({ '--tag-color': color } as Record<string
       ))}
     </div>
     {featured && (
-      <div class="rounded-[24px] border border-white/15 bg-white/90 p-5 text-left text-sm text-muted shadow-xl shadow-black/20 backdrop-blur dark:bg-surface/95 lg:order-4 lg:hidden">
-        <p class="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-accent/90 sm:text-xs">
-          <span class="h-2 w-2 rounded-full bg-accent"></span>
-          {heroCopy.featuredPrefix}
-        </p>
-        <p class="mt-2 text-lg font-semibold text-text sm:text-xl">{featured.data.title}</p>
-        {heroHighlight && (
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a
-              class={tagChipClasses}
-              href={`/recipes/tag/${heroHighlight.slug}`}
-              style={toTagStyle(heroHighlight.color)}
-              aria-label={`Zobacz przepisy z tagiem ${heroHighlight.label}`}
-            >
-              #{heroHighlight.label}
-            </a>
-            {extraFeaturedTags.slice(0, 2).map((tag) => (
+      <div class="overflow-hidden rounded-[24px] border border-white/15 bg-white/90 text-left text-sm text-muted shadow-xl shadow-black/20 backdrop-blur dark:bg-surface/95 lg:order-4 lg:hidden">
+        <Image
+          src={featuredImage}
+          alt={featuredImageAlt}
+          class="relative aspect-square w-full overflow-hidden rounded-[calc(var(--radius-xl)-6px)] border border-white/15 object-cover shadow-[0_32px_90px_-48px_rgba(0,0,0,0.65)]"
+          sizes="(min-width: 1024px) 320px, (min-width: 640px) 60vw, 80vw"
+          loading="lazy"
+        />
+        <div class="space-y-3 p-5 sm:p-6">
+          <p class="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-accent/90 sm:text-xs">
+            <span class="h-2 w-2 rounded-full bg-accent"></span>
+            {heroCopy.featuredPrefix}
+          </p>
+          <p class="text-lg font-semibold text-text sm:text-xl">{featured.data.title}</p>
+          {heroHighlight && (
+            <div class="flex flex-wrap gap-2">
               <a
                 class={tagChipClasses}
-                href={`/recipes/tag/${tag.slug}`}
-                style={toTagStyle(tag.color)}
-                aria-label={`Zobacz przepisy z tagiem ${tag.label}`}
+                href={`/recipes/tag/${heroHighlight.slug}`}
+                style={toTagStyle(heroHighlight.color)}
+                aria-label={`Zobacz przepisy z tagiem ${heroHighlight.label}`}
               >
-                #{tag.label}
+                #{heroHighlight.label}
               </a>
-            ))}
-          </div>
-        )}
+              {extraFeaturedTags.slice(0, 2).map((tag) => (
+                <a
+                  class={tagChipClasses}
+                  href={`/recipes/tag/${tag.slug}`}
+                  style={toTagStyle(tag.color)}
+                  aria-label={`Zobacz przepisy z tagiem ${tag.label}`}
+                >
+                  #{tag.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     )}
   </div>
