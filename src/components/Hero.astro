@@ -1,51 +1,12 @@
 ---
-import type { ImageMetadata } from 'astro';
-import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero.webp';
 import { messages } from '../i18n';
-import { recipeTags, emphasisTagOrder, type RecipeTagId } from '../i18n/recipes';
 
 interface Props {
-  featured?: CollectionEntry<'recipes'>;
   secondaryHref?: string | false;
 }
 
-const { featured, secondaryHref = '#zaczynaj' } = Astro.props;
+const { secondaryHref = '#zaczynaj' } = Astro.props as Props;
 const heroCopy = messages.hero;
-const heroStats = [
-  { value: '160+', label: 'dopieszczonych przepisów' },
-  { value: '24/7', label: 'dostęp do Twojej kolekcji' },
-  { value: '3x', label: 'szybsze planowanie posiłków' },
-];
-const featuredImage = (featured?.data.heroImage?.src ?? heroImage) as ImageMetadata;
-const featuredImageAlt = featured?.data.heroImage?.alt ?? heroCopy.imageAlt;
-const normalizeForSlug = (value: string) =>
-  value
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-
-const resolvedFeaturedTags = featured
-  ? featured.data.tags.map((tag) => {
-      const typed = tag as RecipeTagId;
-      const meta = recipeTags[typed];
-      const color = meta?.color ?? 'var(--color-accent)';
-      const slug = meta ? typed : normalizeForSlug(tag);
-      return { id: tag, label: meta?.label ?? tag, recipeTagId: meta ? typed : undefined, color, slug };
-    })
-  : [];
-
-const heroHighlight =
-  resolvedFeaturedTags.find((entry) => entry.recipeTagId && emphasisTagOrder.includes(entry.recipeTagId)) ??
-  resolvedFeaturedTags[0];
-
-const extraFeaturedTags = resolvedFeaturedTags.filter((tag) => tag !== heroHighlight);
-const tagChipClasses =
-  'tag-pill focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60';
-const toTagStyle = (color: string) => ({ '--tag-color': color } as Record<string, string>);
 ---
 <section class="relative isolate overflow-hidden rounded-[calc(var(--radius-xl)-2px)] border border-white/10 bg-surface/95 px-5 pb-16 pt-14 shadow-[0_40px_120px_-45px_rgba(15,17,25,0.45)] backdrop-blur-xl sm:px-12 sm:pb-20 sm:pt-20">
   <div aria-hidden="true" class="pointer-events-none absolute inset-0">
@@ -54,145 +15,98 @@ const toTagStyle = (color: string) => ({ '--tag-color': color } as Record<string
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(255,255,255,0.12),transparent_48%),radial-gradient(circle_at_90%_18%,rgba(255,140,66,0.18),transparent_70%)] opacity-75"></div>
     <div class="absolute inset-x-0 bottom-[-140px] h-[220px] w-full bg-[radial-gradient(circle_at_50%_0%,rgba(255,140,66,0.22),transparent_70%)] opacity-60 blur-3xl sm:animate-hero-orbit"></div>
   </div>
-  <div class="relative z-10 mx-auto flex max-w-6xl flex-col gap-14 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-center">
-    <div class="flex flex-col gap-6 sm:gap-8 lg:order-1">
-      <p class="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-muted/80 backdrop-blur-lg sm:text-xs">
+  <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-8 text-center sm:gap-10">
+    <div class="flex w-full flex-col items-center gap-5 sm:gap-6">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-muted/80 backdrop-blur-lg sm:text-xs">
         <span class="inline-flex h-1.5 w-12 items-center justify-center rounded-full bg-gradient-to-r from-accent via-white/70 to-accent/80"></span>
         {heroCopy.eyebrow}
       </p>
       <h1 class="font-display text-3xl font-semibold leading-tight tracking-tight text-text sm:text-5xl lg:text-6xl">
         {heroCopy.headline}
       </h1>
-      <p class="max-w-xl text-base text-muted sm:text-xl">
+      <p class="max-w-2xl text-base text-muted sm:text-xl">
         {heroCopy.description}
       </p>
-      <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <a
-          href="/recipes"
-          class="group w-full rounded-full bg-gradient-to-r from-accent via-orange-500 to-accent/90 px-8 py-3 text-sm font-semibold uppercase tracking-[0.22em] text-white shadow-xl shadow-accent/25 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60 sm:w-auto"
-        >
-          <span class="flex items-center justify-center gap-2">
-            {heroCopy.primaryCta}
-            <svg
-              class="h-3.5 w-3.5 -translate-x-1 transition group-hover:translate-x-0"
-              viewBox="0 0 14 14"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2.25 7h9.5M7.5 2.25 11.75 7 7.5 11.75"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="1.5"
-              />
-            </svg>
-          </span>
-        </a>
-        {secondaryHref && (
-          <a
-            href={secondaryHref}
-            class="w-full rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-text transition hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60 sm:w-auto"
-          >
-            {heroCopy.secondaryCta}
-          </a>
-        )}
-      </div>
     </div>
-    <div class="relative isolate flex flex-col items-center justify-center gap-6 lg:order-2">
-      <div class="absolute inset-0 rounded-[var(--radius-xl)] bg-gradient-to-br from-accent/35 via-transparent to-accent/15 blur-3xl"></div>
-      <div class="absolute -left-10 top-6 hidden h-36 w-36 rounded-3xl border border-white/20 bg-white/15 backdrop-blur animate-hero-float xl:block">
-        <div class="absolute inset-2 rounded-2xl border border-white/20 bg-gradient-to-br from-white/20 via-transparent to-transparent"></div>
+    <form action="/recipes" method="get" role="search" aria-label={heroCopy.searchLabel} class="w-full max-w-2xl">
+      <label for="hero-search" class="sr-only">
+        {heroCopy.searchLabel}
+      </label>
+      <div class="group relative flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/8 px-4 py-2 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.55)] backdrop-blur transition focus-within:border-accent/80 focus-within:bg-white/12 sm:px-6 sm:py-3">
+        <svg
+          class="h-5 w-5 text-accent transition-colors group-focus-within:text-accent sm:h-6 sm:w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="m20 20-3.75-3.75M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <input
+          id="hero-search"
+          name="q"
+          type="search"
+          placeholder={heroCopy.searchPlaceholder}
+          class="h-12 w-full border-none bg-transparent text-base text-text placeholder:text-muted/80 focus:outline-none focus:ring-0 sm:h-14 sm:text-lg"
+        />
+        <button
+          type="submit"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold uppercase tracking-[0.22em] text-white transition hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:px-6 sm:py-3 sm:text-base"
+        >
+          {heroCopy.searchSubmit}
+          <svg
+            class="h-3 w-3 transition group-hover:translate-x-0.5"
+            viewBox="0 0 14 14"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M2.25 7h9.5M7.5 2.25 11.75 7 7.5 11.75"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+            />
+          </svg>
+        </button>
       </div>
-      <div class="absolute right-2 top-[-30px] h-28 w-28 -rotate-6 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm animate-hero-glow"></div>
-      <div class="absolute bottom-[-20px] left-0 h-32 w-32 rotate-12 rounded-full border border-white/10 bg-accent/25 opacity-70 blur-2xl animate-hero-glow"></div>
-      <Image
-        src={heroImage}
-        alt={heroCopy.imageAlt}
-        class="relative aspect-square w-full max-w-[min(320px,80vw)] overflow-hidden rounded-[calc(var(--radius-xl)-6px)] border border-white/20 object-cover shadow-[0_35px_120px_-45px_rgba(0,0,0,0.6)] sm:max-w-sm lg:max-w-md"
-        sizes="(min-width: 1024px) 420px, (min-width: 640px) 60vw, 70vw"
-        loading="lazy"
-      />
-      {featured && (
-        <div class="hidden w-full max-w-[min(360px,92vw)] rounded-3xl border border-white/15 bg-white/90 p-6 text-left text-sm text-muted shadow-2xl shadow-black/30 backdrop-blur dark:bg-surface/95 lg:absolute lg:-bottom-10 lg:left-1/2 lg:block lg:w-[min(320px,85vw)] lg:-translate-x-1/2">
-          <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent/90">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            {heroCopy.featuredPrefix}
-          </p>
-          <p class="mt-2 text-xl font-semibold text-text">{featured.data.title}</p>
-          {heroHighlight && (
-            <div class="mt-4 flex flex-wrap gap-2">
-              <a
-                class={tagChipClasses}
-                href={`/recipes/tag/${heroHighlight.slug}`}
-                style={toTagStyle(heroHighlight.color)}
-                aria-label={`Zobacz przepisy z tagiem ${heroHighlight.label}`}
-              >
-                #{heroHighlight.label}
-              </a>
-              {extraFeaturedTags.slice(0, 2).map((tag) => (
-                <a
-                  class={tagChipClasses}
-                  href={`/recipes/tag/${tag.slug}`}
-                  style={toTagStyle(tag.color)}
-                  aria-label={`Zobacz przepisy z tagiem ${tag.label}`}
-                >
-                  #{tag.label}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
+    </form>
+    <div class="flex w-full flex-col items-center gap-4">
+      <a
+        href="/recipes"
+        class="group relative isolate inline-flex w-full max-w-sm items-center justify-center gap-3 overflow-hidden rounded-full border-2 border-white/90 bg-accent px-8 py-4 text-sm font-semibold uppercase tracking-[0.22em] text-white shadow-[0_28px_120px_-40px_rgba(255,140,66,0.9)] transition hover:-translate-y-0.5 hover:bg-accent/95 hover:shadow-[0_36px_140px_-44px_rgba(255,140,66,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface before:absolute before:-inset-[140%] before:-z-10 before:scale-75 before:bg-accent/45 before:opacity-25 before:blur-[120px] before:transition before:duration-300 before:content-[''] hover:before:opacity-70 hover:before:scale-100 after:absolute after:left-[-45%] after:top-1/2 after:h-[160%] after:w-[40%] after:-translate-y-1/2 after:-rotate-12 after:bg-white/35 after:opacity-25 after:transition after:duration-500 after:content-[''] hover:after:left-[115%] hover:after:opacity-80 sm:text-base"
+      >
+        <span class="relative z-10 flex items-center gap-2">
+          {heroCopy.primaryCta}
+          <svg
+            class="h-4 w-4 -translate-x-1 transition group-hover:translate-x-0"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 8h10M8.5 3.5 13 8l-4.5 4.5"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+            />
+          </svg>
+        </span>
+      </a>
+      {secondaryHref && (
+        <a
+          href={secondaryHref}
+          class="text-sm font-semibold uppercase tracking-[0.18em] text-muted/90 underline-offset-4 transition hover:text-accent/90 hover:underline sm:text-base"
+        >
+          {heroCopy.secondaryCta}
+        </a>
       )}
     </div>
-    <div class="grid gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:order-3 lg:col-start-1 lg:row-start-2 lg:gap-4">
-      {heroStats.map((stat) => (
-        <div class="group rounded-[20px] border border-white/10 bg-white/10 px-4 py-4 text-left shadow-lg shadow-black/10 transition hover:border-white/25 hover:bg-white/15 hover:shadow-xl hover:shadow-black/15 backdrop-blur sm:px-5 sm:py-5">
-          <p class="text-xl font-semibold text-text sm:text-3xl">{stat.value}</p>
-          <p class="mt-2 text-[0.65rem] font-medium uppercase tracking-[0.28em] text-muted/90 sm:text-xs">{stat.label}</p>
-          <div class="mt-3 h-0.5 w-10 bg-gradient-to-r from-accent/90 via-white/60 to-transparent sm:w-12"></div>
-        </div>
-      ))}
-    </div>
-    {featured && (
-      <div class="overflow-hidden rounded-[24px] border border-white/15 bg-white/90 text-left text-sm text-muted shadow-xl shadow-black/20 backdrop-blur dark:bg-surface/95 lg:order-4 lg:hidden">
-        <Image
-          src={featuredImage}
-          alt={featuredImageAlt}
-          class="relative aspect-square w-full overflow-hidden rounded-[calc(var(--radius-xl)-6px)] border border-white/15 object-cover shadow-[0_32px_90px_-48px_rgba(0,0,0,0.65)]"
-          sizes="(min-width: 1024px) 320px, (min-width: 640px) 60vw, 80vw"
-          loading="lazy"
-        />
-        <div class="space-y-3 p-5 sm:p-6">
-          <p class="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-accent/90 sm:text-xs">
-            <span class="h-2 w-2 rounded-full bg-accent"></span>
-            {heroCopy.featuredPrefix}
-          </p>
-          <p class="text-lg font-semibold text-text sm:text-xl">{featured.data.title}</p>
-          {heroHighlight && (
-            <div class="flex flex-wrap gap-2">
-              <a
-                class={tagChipClasses}
-                href={`/recipes/tag/${heroHighlight.slug}`}
-                style={toTagStyle(heroHighlight.color)}
-                aria-label={`Zobacz przepisy z tagiem ${heroHighlight.label}`}
-              >
-                #{heroHighlight.label}
-              </a>
-              {extraFeaturedTags.slice(0, 2).map((tag) => (
-                <a
-                  class={tagChipClasses}
-                  href={`/recipes/tag/${tag.slug}`}
-                  style={toTagStyle(tag.color)}
-                  aria-label={`Zobacz przepisy z tagiem ${tag.label}`}
-                >
-                  #{tag.label}
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    )}
   </div>
 </section>
