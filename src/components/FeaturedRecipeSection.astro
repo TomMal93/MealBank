@@ -33,23 +33,23 @@ const resolvedFeaturedTags = featuredTags.map((tag) => {
 const featuredImage = featured?.data.heroImage?.src;
 const featuredImageAlt = featured?.data.heroImage?.alt ?? heroCopy.imageAlt;
 ---
-<section class="mx-auto mt-16 w-full max-w-6xl px-6 sm:mt-20 sm:px-10">
-  <div class="relative overflow-hidden rounded-[calc(var(--radius-xl)-6px)] border border-white/8 bg-gradient-to-br from-white/92 via-white/88 to-accent/8 px-6 py-12 text-center text-muted shadow-[0_40px_120px_-70px_rgba(10,12,25,0.7)] backdrop-blur-lg dark:from-surface/96 dark:via-surface/92 dark:to-surface/88 sm:px-12 sm:py-16">
+<section class="mx-auto mt-12 w-full max-w-6xl px-4 sm:mt-16 sm:px-6 lg:mt-20 lg:px-10">
+  <div class="relative overflow-hidden rounded-[calc(var(--radius-xl)-6px)] border border-white/8 bg-gradient-to-br from-white/94 via-white/88 to-accent/10 px-5 py-10 text-center text-muted shadow-[0_36px_120px_-72px_rgba(10,12,25,0.72)] backdrop-blur-lg dark:from-surface/96 dark:via-surface/92 dark:to-surface/88 sm:px-10 sm:py-14 lg:px-12 lg:py-16">
     <div class="pointer-events-none absolute inset-0 -z-10 opacity-60">
       <div class="absolute right-[-160px] top-[-80px] h-72 w-72 rounded-full bg-accent/25 blur-[120px]"></div>
       <div class="absolute left-[-160px] bottom-[-60px] h-72 w-72 rounded-full bg-white/20 blur-[120px]"></div>
     </div>
-    <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-8">
-      <span class="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/12 px-5 py-1 text-xs font-semibold uppercase tracking-[0.35em] text-accent/90">
+    <div class="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-6 sm:gap-8 lg:gap-10">
+      <span class="inline-flex items-center gap-2 rounded-full border border-accent/35 bg-accent/12 px-4 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-accent/85 sm:px-5 sm:text-xs sm:tracking-[0.3em]">
         Dziś polecamy
       </span>
-      <h2 class="font-display text-3xl font-semibold text-text sm:text-4xl">{featured.data.title}</h2>
-      <p class="max-w-2xl text-base text-muted sm:text-lg">{featured.data.description}</p>
+      <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl lg:text-4xl">{featured.data.title}</h2>
+      <p class="max-w-2xl text-sm text-muted sm:text-base lg:text-lg">{featured.data.description}</p>
       {featuredImage && (
         <Image
           src={featuredImage}
           alt={featuredImageAlt}
-          class="h-60 w-full max-w-3xl rounded-[calc(var(--radius-xl)-8px)] object-cover shadow-[0_28px_96px_-68px_rgba(15,15,35,0.9)] sm:h-72 lg:h-80"
+          class="h-52 w-full rounded-[calc(var(--radius-xl)-8px)] object-cover shadow-[0_28px_96px_-68px_rgba(15,15,35,0.9)] sm:h-64 lg:h-80"
           sizes="(min-width: 1024px) 540px, (min-width: 640px) 70vw, 90vw"
           loading="lazy"
         />
@@ -72,7 +72,7 @@ const featuredImageAlt = featured?.data.heroImage?.alt ?? heroCopy.imageAlt;
       )}
       <a
         href={`/recipes/${featured.slug}`}
-        class="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-semibold uppercase tracking-[0.24em] text-white transition hover:bg-accent/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-accent/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-surface sm:w-auto sm:px-7 sm:text-sm sm:tracking-[0.24em]"
         aria-label={messages.recipeCard.viewRecipeAriaLabel(featured.data.title)}
       >
         Zobacz przepis
