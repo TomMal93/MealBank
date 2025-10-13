@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { messages } from '../i18n';
 import { recipeTags, type RecipeTagId } from '../i18n/recipes';
 
 const recipes = await getCollection('recipes');
 const featured = recipes.at(0);
+const heroCopy = messages.hero;
 const homeCopy = messages.home;
 const featuredTags = featured?.data.tags ?? [];
 const normalizeForSlug = (value: string) =>
@@ -27,11 +29,86 @@ const resolvedFeaturedTags = featuredTags.map((tag) => {
 const tagChipClasses =
   'tag-pill focus-visible:outline-none focus-visible:ring focus-visible:ring-accent/60';
 const toTagStyle = (color: string) => ({ '--tag-color': color } as Record<string, string>);
+const heroHighlights = [
+  { value: '160+', label: 'dopieszczonych przepisów' },
+  { value: '24/7', label: 'dostęp do Twojej kolekcji' },
+  { value: '3x', label: 'szybsze planowanie posiłków' },
+];
+const featuredImage = featured?.data.heroImage?.src;
+const featuredImageAlt = featured?.data.heroImage?.alt ?? heroCopy.imageAlt;
 ---
 <BaseLayout>
-  <Hero featured={featured} />
+  <Hero />
 
-  <section id="zaczynaj" class="mt-20 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+  <section class="mx-auto mt-16 w-full max-w-6xl rounded-[calc(var(--radius-xl)-4px)] border border-white/8 bg-surface/80 px-6 py-12 shadow-[0_36px_120px_-60px_rgba(8,10,18,0.65)] backdrop-blur-lg sm:mt-20 sm:px-10 sm:py-14">
+    {featured && (
+      <article class="relative overflow-hidden rounded-[calc(var(--radius-xl)-4px)] border border-white/10 bg-gradient-to-br from-white/95 via-white/90 to-accent/10 p-6 text-left text-sm text-muted shadow-xl shadow-black/15 backdrop-blur dark:from-surface/95 dark:via-surface/90 dark:to-surface/85 sm:p-10">
+        <div class="absolute left-[-120px] top-[-60px] h-48 w-48 rounded-full bg-accent/20 blur-3xl"></div>
+        <div class="absolute right-[-80px] bottom-[-40px] h-56 w-56 rounded-full bg-white/20 blur-3xl"></div>
+        <div class="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center">
+          {featuredImage && (
+            <div class="overflow-hidden rounded-[calc(var(--radius-xl)-6px)] border border-white/25 bg-white/10 shadow-lg shadow-black/20">
+              <Image
+                src={featuredImage}
+                alt={featuredImageAlt}
+                class="h-52 w-full object-cover sm:h-64"
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 60vw, 90vw"
+                loading="lazy"
+              />
+            </div>
+          )}
+          <div class="flex flex-col gap-5">
+            <span class="inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-accent/85">
+              Dziś polecamy
+            </span>
+            <h2 class="font-display text-3xl font-semibold text-text sm:text-4xl">{featured.data.title}</h2>
+            <p class="max-w-xl text-base text-muted">{featured.data.description}</p>
+            {resolvedFeaturedTags.length > 0 && (
+              <ul class="flex flex-wrap gap-2 text-xs font-medium text-muted/80">
+                {resolvedFeaturedTags.map((tag) => (
+                  <li>
+                    <a
+                      class={tagChipClasses}
+                      href={`/recipes/tag/${tag.slug}`}
+                      style={toTagStyle(tag.color)}
+                      aria-label={`Zobacz przepisy z tagiem ${tag.label}`}
+                    >
+                      #{tag.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a
+              href={`/recipes/${featured.slug}`}
+              class="inline-flex w-fit items-center gap-2 rounded-full border border-accent/40 px-5 py-2 text-sm font-semibold uppercase tracking-[0.2em] text-accent transition hover:border-accent hover:bg-accent/10"
+            >
+              {messages.recipeCard.viewRecipeAriaLabel(featured.data.title)}
+              <svg class="h-3.5 w-3.5" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2.25 7h9.5M7.5 2.25 11.75 7 7.5 11.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+    )}
+  </section>
+
+  <section class="mx-auto mt-10 w-full max-w-6xl rounded-[calc(var(--radius-xl)-6px)] border border-white/6 bg-surface/70 px-6 py-10 shadow-[0_28px_90px_-60px_rgba(8,10,18,0.55)] backdrop-blur-md sm:mt-16 sm:px-10 sm:py-12">
+    <div class="grid gap-4 min-[480px]:grid-cols-3 sm:gap-5">
+      {heroHighlights.map((stat) => (
+        <div class="flex flex-col items-center justify-center gap-3 rounded-3xl border border-white/12 bg-white/10 px-5 py-6 text-center shadow-md shadow-black/10 transition hover:border-white/20 hover:bg-white/14">
+          <p class="text-2xl font-semibold text-text sm:text-3xl lg:text-[2.1rem]">{stat.value}</p>
+          <p class="text-[0.72rem] font-medium uppercase tracking-[0.28em] text-muted/80 sm:text-[0.78rem]">
+            {stat.label}
+          </p>
+          <div class="h-0.5 w-16 bg-gradient-to-r from-accent/90 via-white/60 to-transparent sm:w-20"></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="zaczynaj" class="mx-auto mt-20 flex w-full max-w-4xl flex-col gap-6 text-left">
     <div class="flex flex-col gap-6">
       <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">{homeCopy.intro.heading}</h2>
       <p class="text-base text-muted">
@@ -41,29 +118,5 @@ const toTagStyle = (color: string) => ({ '--tag-color': color } as Record<string
         {homeCopy.intro.paragraphTwo}
       </p>
     </div>
-    {featured && (
-      <article class="relative overflow-hidden rounded-3xl border border-white/10 bg-surface/80 p-6 shadow-xl backdrop-blur">
-        <div class="absolute right-0 top-0 h-32 w-32 translate-x-12 -translate-y-12 rounded-full bg-accent/20 blur-3xl"></div>
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-muted/70">{homeCopy.featured.label}</p>
-        <h3 class="mt-2 font-display text-xl font-semibold text-text">{featured.data.title}</h3>
-        <p class="mt-3 text-sm text-muted">{featured.data.description}</p>
-        {resolvedFeaturedTags.length > 0 && (
-          <ul class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-muted/80">
-            {resolvedFeaturedTags.map((tag) => (
-              <li>
-                <a
-                  class={tagChipClasses}
-                  href={`/recipes/tag/${tag.slug}`}
-                  style={toTagStyle(tag.color)}
-                  aria-label={`Zobacz przepisy z tagiem ${tag.label}`}
-                >
-                  #{tag.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-      </article>
-    )}
   </section>
 </BaseLayout>
